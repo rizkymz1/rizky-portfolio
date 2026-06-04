@@ -3,214 +3,312 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Rizky Meizal Saputra</title>
-
+<title>Rizky Meizal Saputra — IT Support & Admin Data</title>
+<meta name="description" content="Portofolio Rizky Meizal Saputra — Operator Komputer & Administrator Data, lulusan Teknik Informatika.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
 <style>
-
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:Segoe UI,sans-serif;
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#0a0e1a;--bg2:#111827;
+  --accent:#00e5a0;--accent2:#0a84ff;
+  --text:#e8edf5;--muted:#8895b3;--border:#1e2d45;
+  --card:#131c2e;
 }
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
 
-body{
-background:#f5f7fa;
-color:#333;
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,14,26,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border);padding:0 40px;height:60px;display:flex;justify-content:space-between;align-items:center}
+.nav-logo{font-family:'Space Mono',monospace;font-size:13px;color:var(--accent);letter-spacing:2px}
+.nav-links{display:flex;gap:28px}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:12px;letter-spacing:1px;transition:color .2s;text-transform:uppercase}
+.nav-links a:hover{color:var(--accent)}
+.nav-toggle{display:none;background:none;border:none;color:var(--text);font-size:22px;cursor:pointer;padding:4px 8px}
+
+/* HERO */
+main{padding-top:60px}
+.hero{min-height:100vh;display:flex;align-items:center;padding:80px 40px;position:relative;overflow:hidden}
+.hero-glow-r{position:absolute;top:-200px;right:-200px;width:600px;height:600px;background:radial-gradient(circle,rgba(0,229,160,.07) 0%,transparent 70%);pointer-events:none}
+.hero-glow-l{position:absolute;bottom:-100px;left:-100px;width:400px;height:400px;background:radial-gradient(circle,rgba(10,132,255,.05) 0%,transparent 70%);pointer-events:none}
+.hero-grid{position:absolute;right:0;top:0;bottom:0;width:45%;opacity:.04;background-image:linear-gradient(var(--accent) 1px,transparent 1px),linear-gradient(90deg,var(--accent) 1px,transparent 1px);background-size:40px 40px}
+.hero-inner{max-width:780px;position:relative;z-index:1}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(0,229,160,.08);border:1px solid rgba(0,229,160,.2);color:var(--accent);font-size:11px;letter-spacing:2px;text-transform:uppercase;padding:6px 14px;border-radius:100px;margin-bottom:28px;font-family:'Space Mono',monospace}
+.hero-badge .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:blink 2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+.hero h1{font-size:clamp(40px,6.5vw,76px);font-weight:600;line-height:1.08;margin-bottom:18px;letter-spacing:-1.5px}
+.hero h1 em{color:var(--accent);font-style:normal}
+.hero-sub{font-size:16px;color:var(--muted);line-height:1.75;max-width:500px;margin-bottom:40px;font-weight:300}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{padding:12px 28px;border-radius:8px;font-size:14px;font-weight:500;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;transition:all .2s;font-family:'DM Sans',sans-serif}
+.btn-primary{background:var(--accent);color:#0a0e1a}
+.btn-primary:hover{background:#00c98a;transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,229,160,.2)}
+.btn-outline{background:transparent;color:var(--text);border:1px solid var(--border)}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+
+/* SECTIONS */
+.section-wrap{padding:80px 40px;max-width:920px;margin:0 auto}
+.section-label{font-family:'Space Mono',monospace;font-size:11px;color:var(--accent);letter-spacing:3px;text-transform:uppercase;margin-bottom:10px}
+.section-title{font-size:30px;font-weight:600;margin-bottom:40px;letter-spacing:-.5px}
+.section-title span{color:var(--muted)}
+
+/* ABOUT */
+.about-grid{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:32px;display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.about-text p{font-size:15px;color:var(--muted);line-height:1.8;margin-bottom:14px;font-weight:300}
+.about-text p strong{color:var(--text);font-weight:500}
+.info-item{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.info-item .ico{width:34px;height:34px;border-radius:8px;background:rgba(0,229,160,.1);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.info-item .lbl{font-size:11px;color:var(--muted);letter-spacing:.5px;text-transform:uppercase;margin-bottom:2px}
+.info-item .val{font-size:13px;color:var(--text);font-weight:500}
+.info-item .val.active{color:var(--accent)}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:10px}
+.skill-chip{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:13px 16px;font-size:13px;color:var(--text);display:flex;align-items:center;gap:10px;transition:all .2s}
+.skill-chip:hover{border-color:rgba(0,229,160,.3);background:rgba(0,229,160,.04);transform:translateY(-1px)}
+.skill-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.g{background:var(--accent)}
+.b{background:var(--accent2)}
+
+/* EXPERIENCE */
+.exp-list{display:flex;flex-direction:column;gap:18px}
+.exp-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:28px 28px 28px 32px;position:relative;overflow:hidden;transition:border-color .25s,transform .2s}
+.exp-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px}
+.exp-card.c1::before{background:linear-gradient(180deg,var(--accent),rgba(0,229,160,.2))}
+.exp-card.c2::before{background:linear-gradient(180deg,var(--accent2),rgba(10,132,255,.2))}
+.exp-card:hover{border-color:rgba(0,229,160,.25);transform:translateY(-2px)}
+.exp-head{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:4px}
+.exp-company{font-size:17px;font-weight:600}
+.exp-tag{font-family:'Space Mono',monospace;font-size:10px;color:var(--accent);background:rgba(0,229,160,.08);border:1px solid rgba(0,229,160,.15);padding:4px 10px;border-radius:100px;white-space:nowrap}
+.exp-role{font-size:12px;color:var(--muted);margin-bottom:16px;text-transform:uppercase;letter-spacing:1px}
+.exp-ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.exp-ul li{font-size:14px;color:var(--muted);padding-left:18px;position:relative;line-height:1.65;font-weight:300}
+.exp-ul li::before{content:'→';position:absolute;left:0;color:var(--accent);font-size:11px;top:3px}
+
+/* EDUCATION */
+.edu-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:28px;display:flex;gap:20px;align-items:flex-start}
+.edu-ico{width:50px;height:50px;border-radius:12px;background:rgba(10,132,255,.1);border:1px solid rgba(10,132,255,.2);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.edu-school{font-size:17px;font-weight:600;margin-bottom:4px}
+.edu-deg{font-size:14px;color:var(--muted);margin-bottom:10px}
+.edu-badges{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.badge{font-family:'Space Mono',monospace;font-size:11px;padding:4px 11px;border-radius:100px}
+.badge.green{background:rgba(0,229,160,.08);color:var(--accent);border:1px solid rgba(0,229,160,.2)}
+.badge.gray{background:rgba(136,149,179,.08);color:var(--muted);border:1px solid var(--border)}
+.thesis{font-size:13px;color:var(--muted);font-style:italic;border-left:2px solid rgba(0,229,160,.25);padding-left:12px;line-height:1.65}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.c-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;display:flex;align-items:center;gap:14px;text-decoration:none;transition:all .2s}
+.c-card:hover{border-color:rgba(0,229,160,.3);transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.c-ico{width:42px;height:42px;border-radius:10px;background:rgba(0,229,160,.08);border:1px solid rgba(0,229,160,.12);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.c-lbl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:3px}
+.c-val{font-size:13px;color:var(--text);font-weight:500;word-break:break-all}
+
+/* DIVIDER */
+.divider{height:1px;background:var(--border);max-width:920px;margin:0 auto}
+
+/* FOOTER */
+footer{text-align:center;padding:36px 40px;font-size:12px;color:var(--muted);font-family:'Space Mono',monospace;letter-spacing:1px}
+
+/* REVEAL ANIMATION */
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .65s ease,transform .65s ease}
+.reveal.show{opacity:1;transform:none}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  nav{padding:0 20px}
+  .nav-links{display:none;flex-direction:column;position:fixed;top:60px;left:0;right:0;background:var(--bg2);border-bottom:1px solid var(--border);padding:20px;gap:18px;z-index:99}
+  .nav-links.open{display:flex}
+  .nav-toggle{display:block}
+  .hero{padding:60px 20px}
+  .section-wrap{padding:60px 20px}
+  .about-grid{grid-template-columns:1fr}
+  .edu-card{flex-direction:column}
+  .hero h1{letter-spacing:-1px}
 }
-
-header{
-background:linear-gradient(135deg,#2563eb,#1e40af);
-color:white;
-padding:80px 20px;
-text-align:center;
-}
-
-header h1{
-font-size:3rem;
-}
-
-header p{
-margin-top:10px;
-font-size:1.2rem;
-}
-
-.btn{
-display:inline-block;
-margin-top:20px;
-padding:12px 24px;
-background:white;
-color:#2563eb;
-text-decoration:none;
-border-radius:8px;
-font-weight:bold;
-}
-
-section{
-max-width:1000px;
-margin:auto;
-padding:60px 20px;
-}
-
-h2{
-margin-bottom:20px;
-color:#2563eb;
-}
-
-.card{
-background:white;
-padding:20px;
-border-radius:12px;
-box-shadow:0 4px 12px rgba(0,0,0,0.1);
-margin-bottom:20px;
-}
-
-.skills{
-display:flex;
-flex-wrap:wrap;
-gap:10px;
-}
-
-.skill{
-background:#2563eb;
-color:white;
-padding:10px 15px;
-border-radius:20px;
-}
-
-footer{
-background:#1f2937;
-color:white;
-text-align:center;
-padding:20px;
-}
-
 </style>
 </head>
-
 <body>
 
-<header>
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">RMS.DEV</div>
+  <div class="nav-links" id="navLinks">
+    <a href="#about" onclick="closeNav()">Tentang</a>
+    <a href="#skills" onclick="closeNav()">Skill</a>
+    <a href="#experience" onclick="closeNav()">Pengalaman</a>
+    <a href="#education" onclick="closeNav()">Pendidikan</a>
+    <a href="#contact" onclick="closeNav()">Kontak</a>
+  </div>
+  <button class="nav-toggle" onclick="toggleNav()" aria-label="Buka menu">☰</button>
+</nav>
 
-<h1>Rizky Meizal Saputra</h1>
+<main>
 
-<p>IT Support | Teknisi Komputer | Administrasi Data</p>
+  <!-- HERO -->
+  <section class="hero" aria-label="Perkenalan">
+    <div class="hero-glow-r" aria-hidden="true"></div>
+    <div class="hero-glow-l" aria-hidden="true"></div>
+    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <div class="hero-badge"><span class="dot"></span>Tersedia untuk peluang baru</div>
+      <h1>Rizky Meizal<br><em>Saputra</em></h1>
+      <p class="hero-sub">Operator Komputer &amp; Administrator Data · Lulusan Teknik Informatika dengan pengalaman IT Support, troubleshooting, dan pengelolaan sistem informasi.</p>
+      <div class="hero-btns">
+        <a href="#contact" class="btn btn-primary">✉ Hubungi Saya</a>
+        <a href="#experience" class="btn btn-outline">Lihat Pengalaman →</a>
+      </div>
+    </div>
+  </section>
 
-<a href="mailto:rizkymeizalsaputraofficial@gmail.com" class="btn">
-Hubungi Saya
-</a>
+  <!-- ABOUT -->
+  <section class="section-wrap reveal" id="about">
+    <p class="section-label">// 01</p>
+    <h2 class="section-title">Tentang <span>Saya</span></h2>
+    <div class="about-grid">
+      <div class="about-text">
+        <p>Lulusan <strong>Teknik Informatika</strong> dengan pengalaman nyata di bidang <strong>IT Support</strong> dan administrasi data. Terampil dalam troubleshooting hardware &amp; software, instalasi jaringan, serta manajemen sistem operasional.</p>
+        <p>Berpengalaman mendukung layanan kesehatan publik melalui teknologi, termasuk aplikasi <strong>E-Puskesmas</strong> dan <strong>P-Care BPJS</strong>.</p>
+        <p>Berkomitmen memberikan solusi teknis yang andal, efisien, dan berorientasi pada kebutuhan pengguna.</p>
+      </div>
+      <div>
+        <div class="info-item"><div class="ico">📍</div><div><div class="lbl">Lokasi</div><div class="val">Berau, Kalimantan Timur</div></div></div>
+        <div class="info-item"><div class="ico">🎓</div><div><div class="lbl">Pendidikan</div><div class="val">S1 Teknik Informatika</div></div></div>
+        <div class="info-item"><div class="ico">💼</div><div><div class="lbl">Pengalaman</div><div class="val">2+ Tahun</div></div></div>
+        <div class="info-item"><div class="ico">🌐</div><div><div class="lbl">Bahasa</div><div class="val">Indonesia · English (Pasif)</div></div></div>
+        <div class="info-item"><div class="ico">⚡</div><div><div class="lbl">Status</div><div class="val active">Aktif mencari peluang</div></div></div>
+      </div>
+    </div>
+  </section>
 
-</header>
+  <div class="divider"></div>
 
-<section>
+  <!-- SKILLS -->
+  <section class="section-wrap reveal" id="skills">
+    <p class="section-label">// 02</p>
+    <h2 class="section-title">Kemampuan <span>Teknis</span></h2>
+    <div class="skills-grid">
+      <div class="skill-chip"><div class="skill-dot g"></div>Troubleshooting HW &amp; SW</div>
+      <div class="skill-chip"><div class="skill-dot g"></div>Maintenance PC &amp; Printer</div>
+      <div class="skill-chip"><div class="skill-dot g"></div>Jaringan LAN / Wi-Fi</div>
+      <div class="skill-chip"><div class="skill-dot g"></div>Backup &amp; Recovery Data</div>
+      <div class="skill-chip"><div class="skill-dot g"></div>Microsoft Office Suite</div>
+      <div class="skill-chip"><div class="skill-dot g"></div>Google Spreadsheet</div>
+      <div class="skill-chip"><div class="skill-dot b"></div>E-Puskesmas</div>
+      <div class="skill-chip"><div class="skill-dot b"></div>P-Care BPJS</div>
+      <div class="skill-chip"><div class="skill-dot b"></div>Administrasi Data</div>
+      <div class="skill-chip"><div class="skill-dot b"></div>IoT / NodeMCU ESP32</div>
+      <div class="skill-chip"><div class="skill-dot g"></div>Problem Solving</div>
+      <div class="skill-chip"><div class="skill-dot g"></div>Manajemen Waktu</div>
+    </div>
+  </section>
 
-<h2>Tentang Saya</h2>
+  <div class="divider"></div>
 
-<div class="card">
+  <!-- EXPERIENCE -->
+  <section class="section-wrap reveal" id="experience">
+    <p class="section-label">// 03</p>
+    <h2 class="section-title">Pengalaman <span>Kerja</span></h2>
+    <div class="exp-list">
 
-<p>
-Lulusan Teknik Informatika dengan pengalaman sebagai Teknisi IT dan Administrasi Data.
-Berpengalaman dalam troubleshooting hardware dan software, maintenance jaringan,
-pengelolaan database, serta administrasi perkantoran menggunakan Microsoft Office.
-</p>
+      <div class="exp-card c1">
+        <div class="exp-head">
+          <div class="exp-company">UPTD. Puskesmas Biatan Lempake</div>
+          <div class="exp-tag">Feb 2023 – Jan 2025</div>
+        </div>
+        <div class="exp-role">Teknisi IT</div>
+        <ul class="exp-ul">
+          <li>Instalasi, perawatan, dan perbaikan perangkat keras (komputer, printer, scanner) untuk operasional layanan kesehatan.</li>
+          <li>Troubleshooting aplikasi kesehatan E-Puskesmas dan P-Care BPJS.</li>
+          <li>Backup dan maintenance database aplikasi secara rutin untuk menjaga keamanan data pasien.</li>
+          <li>Bertanggung jawab atas kelancaran jaringan internet dan sistem informasi Puskesmas.</li>
+          <li>Memberikan pelatihan teknis dasar kepada staf medis dan administrasi.</li>
+          <li>Mengarsipkan dan mengelola surat masuk/keluar secara digital dan manual.</li>
+        </ul>
+      </div>
 
-</div>
+      <div class="exp-card c2">
+        <div class="exp-head">
+          <div class="exp-company">Koperasi Desa Merah Putih</div>
+          <div class="exp-tag">Okt – Des 2025</div>
+        </div>
+        <div class="exp-role">Asisten Bisnis</div>
+        <ul class="exp-ul">
+          <li>Membantu pengelolaan dan pendataan administrasi koperasi.</li>
+          <li>Menginput, memperbarui, dan memverifikasi data anggota serta usaha koperasi.</li>
+          <li>Membuat dan merekap laporan menggunakan Microsoft Excel dan Google Spreadsheet.</li>
+          <li>Mengelola dan mengarsipkan dokumen administrasi secara rapi dan terstruktur.</li>
+        </ul>
+      </div>
 
-</section>
+    </div>
+  </section>
 
-<section>
+  <div class="divider"></div>
 
-<h2>Pengalaman Kerja</h2>
+  <!-- EDUCATION -->
+  <section class="section-wrap reveal" id="education">
+    <p class="section-label">// 04</p>
+    <h2 class="section-title">Pendidikan</h2>
+    <div class="edu-card">
+      <div class="edu-ico">🎓</div>
+      <div>
+        <div class="edu-school">STMIK Widya Cipta Dharma</div>
+        <div class="edu-deg">S1 — Teknik Informatika</div>
+        <div class="edu-badges">
+          <span class="badge gray">2016 – 2022</span>
+          <span class="badge green">IPK 3.35 / 4.0</span>
+        </div>
+        <p class="thesis">"Sistem Monitoring Kualitas Udara di Kawasan Industri dengan NodeMCU ESP32 Berbasis IoT"</p>
+      </div>
+    </div>
+  </section>
 
-<div class="card">
+  <div class="divider"></div>
 
-<h3>Teknisi IT - UPTD Puskesmas Biatan Lempake</h3>
+  <!-- CONTACT -->
+  <section class="section-wrap reveal" id="contact">
+    <p class="section-label">// 05</p>
+    <h2 class="section-title">Hubungi <span>Saya</span></h2>
+    <div class="contact-grid">
+      <a href="tel:+6282158090967" class="c-card">
+        <div class="c-ico">📞</div>
+        <div><div class="c-lbl">Telepon</div><div class="c-val">0821-5809-0967</div></div>
+      </a>
+      <a href="mailto:rizkymeizalsaputraofficial@gmail.com" class="c-card">
+        <div class="c-ico">✉️</div>
+        <div><div class="c-lbl">Email</div><div class="c-val">rizkymeizalsaputraofficial@gmail.com</div></div>
+      </a>
+      <div class="c-card">
+        <div class="c-ico">📍</div>
+        <div><div class="c-lbl">Lokasi</div><div class="c-val">Berau, Kalimantan Timur</div></div>
+      </div>
+    </div>
+  </section>
 
-<p>Februari 2023 - Januari 2025</p>
-
-<ul>
-<li>Maintenance komputer dan printer</li>
-<li>Troubleshooting software kesehatan</li>
-<li>Backup database</li>
-<li>Maintenance jaringan internet</li>
-<li>Support pengguna</li>
-</ul>
-
-</div>
-
-<div class="card">
-
-<h3>Asisten Bisnis - Koperasi Desa Merah Putih</h3>
-
-<p>Oktober 2025 - Desember 2025</p>
-
-<ul>
-<li>Administrasi koperasi</li>
-<li>Input dan verifikasi data</li>
-<li>Laporan Excel & Spreadsheet</li>
-<li>Pengarsipan dokumen</li>
-</ul>
-
-</div>
-
-</section>
-
-<section>
-
-<h2>Skill</h2>
-
-<div class="skills">
-
-<div class="skill">Microsoft Excel</div>
-<div class="skill">Microsoft Word</div>
-<div class="skill">Troubleshooting</div>
-<div class="skill">Networking</div>
-<div class="skill">Database Backup</div>
-<div class="skill">IT Support</div>
-<div class="skill">Hardware</div>
-<div class="skill">Software</div>
-
-</div>
-
-</section>
-
-<section>
-
-<h2>Pendidikan</h2>
-
-<div class="card">
-
-<h3>S1 Teknik Informatika</h3>
-
-<p>STMIK Widya Cipta Dharma</p>
-
-<p>IPK 3.35</p>
-
-</div>
-
-</section>
-
-<section>
-
-<h2>Kontak</h2>
-
-<div class="card">
-
-<p>📱 0821-5809-0967</p>
-
-<p>📧 rizkymeizalsaputraofficial@gmail.com</p>
-
-<p>📍 Berau, Kalimantan Timur</p>
-
-</div>
-
-</section>
+</main>
 
 <footer>
-
-<p>© 2026 Rizky Meizal Saputra</p>
-
+  <p>© 2026 · Rizky Meizal Saputra · </p>
 </footer>
+
+<script>
+function toggleNav(){document.getElementById('navLinks').classList.toggle('open')}
+function closeNav(){document.getElementById('navLinks').classList.remove('open')}
+
+// Close nav when clicking outside
+document.addEventListener('click',function(e){
+  const nav=document.getElementById('navLinks');
+  if(!nav.contains(e.target)&&!e.target.closest('.nav-toggle'))nav.classList.remove('open');
+});
+
+// Scroll reveal
+const obs=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')});
+},{threshold:0.08});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
 
 </body>
 </html>
